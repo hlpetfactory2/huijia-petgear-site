@@ -10,7 +10,7 @@ const version = createHash("sha256").update(await read("assets/css/brand-shell.c
 const stylesheet = `<link href="/assets/css/brand-shell.css?v=${version}" rel="stylesheet"/>`;
 const checkOnly = process.argv.includes("--check");
 const changed = [];
-const files = (await readdir(root)).filter((file) => file.endsWith(".html")).sort();
+const files = (await readdir(root)).filter((file) => file.endsWith(".html") && !/^google[0-9a-f]+\.html$/.test(file)).sort();
 
 for (const file of files) {
   const html = await read(file);
